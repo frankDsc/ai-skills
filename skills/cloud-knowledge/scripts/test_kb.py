@@ -30,7 +30,7 @@ class KnowledgeBaseTests(unittest.TestCase):
             self.assertEqual((root / '首页.md').read_text(), first_home)
             self.assertEqual(kb.check(root), 1)
             canvas = json.loads((root / '知识地图.canvas').read_text())
-            self.assertEqual(next(n['file'] for n in canvas['nodes'] if n['type'] == 'file'), '知识库/topics/test.md')
+            self.assertTrue(any('[[知识库/topics/test|Test]]' in n.get('text', '') for n in canvas['nodes']))
             first_meta = dict(meta, title='Start here', order=1)
             first_note = root / 'topics' / 'zzz-foundation.md'
             first_note.write_text('---\n' + '\n'.join(f'{k}: {json.dumps(v)}' for k, v in first_meta.items()) + '\n---\n![Flow](../assets/test.svg)\n')

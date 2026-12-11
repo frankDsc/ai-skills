@@ -85,19 +85,22 @@ def rebuild(root):
     vault = next((p for p in (root, *root.parents) if (p / '.obsidian').is_dir()), root)
     canvas = {'nodes': [], 'edges': []}
     count = len(entries)
-    height = max(220, count * 300 + len(groups) * 100)
-    canvas['nodes'].append({'id': 'home', 'type': 'text', 'text': '# 云架构知识库\n从概念、关系图到落地场景', 'x': 0, 'y': height // 2 - 90, 'width': 400, 'height': 180, 'color': '1'})
+    height = max(220, count * 150 + len(groups) * 70)
+    canvas['nodes'].append({'id': 'home', 'type': 'text', 'text': '# 云架构知识库\n华为云产品与架构\n基础通识使用通用标准', 'x': 0, 'y': height // 2 - 70, 'width': 300, 'height': 140, 'color': '1'})
     y = 0
     for i, (category, items) in enumerate(groups.items()):
         group_id = f'group-{i}'
-        group_y = y + len(items) * 150 - 65
-        canvas['nodes'].append({'id': group_id, 'type': 'text', 'text': f'## {category}', 'x': 520, 'y': group_y, 'width': 330, 'height': 130, 'color': '4'})
+        group_y = y + len(items) * 75 - 55
+        canvas['nodes'].append({'id': group_id, 'type': 'text', 'text': f'## {category}', 'x': 410, 'y': group_y, 'width': 260, 'height': 110, 'color': '4'})
         canvas['edges'].append({'id': f'home-{i}', 'fromNode': 'home', 'fromSide': 'right', 'toNode': group_id, 'toSide': 'left'})
-        for path, _, _ in items:
-            canvas['nodes'].append({'id': path.stem, 'type': 'file', 'file': path.relative_to(vault).as_posix(), 'x': 990, 'y': y, 'width': 680, 'height': 250})
-            canvas['edges'].append({'id': f'edge-{path.stem}', 'fromNode': group_id, 'fromSide': 'right', 'toNode': path.stem, 'toSide': 'left'})
-            y += 300
-        y += 100
+        for path, meta, _ in items:
+            node_id = f'note-{path.stem}'
+            link = path.relative_to(vault).with_suffix('').as_posix()
+            text = f'### [[{link}|{meta["title"]}]]\n{meta["summary"]}'
+            canvas['nodes'].append({'id': node_id, 'type': 'text', 'text': text, 'x': 800, 'y': y, 'width': 560, 'height': 130})
+            canvas['edges'].append({'id': f'edge-{path.stem}', 'fromNode': group_id, 'fromSide': 'right', 'toNode': node_id, 'toSide': 'left'})
+            y += 150
+        y += 70
     canvas_path = root / '知识地图.canvas'
     if canvas_path.exists():
         old = json.loads(canvas_path.read_text())
