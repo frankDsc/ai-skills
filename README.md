@@ -6,6 +6,7 @@
 
 | Skill | 说明 | 状态 |
 |---|---|---|
+| [**cloud-knowledge**](skills/cloud-knowledge/) | **云知识库助手**：通俗解释云概念，配架构图和流程图，持续更新本地 Obsidian 知识库与来源；私人内容与 Skill 分离 | ✅ 可用 |
 | [**architecture-diagram-tool**](skills/architecture-diagram-tool/) | **架构图工具**：云架构逻辑审视、官方服务图标、红白或厂商品牌配色、正交连线和几何碰撞检查；内置华为云 27 个 Draw.io 图标库 | ✅ 可用 |
 | [**huawei-cloud-bestpractice-demo**](skills/huawei-cloud-bestpractice-demo/) | **华为云最佳实践 Demo 生成器**（通用）：任意领域（安全/大数据/数据库/AI/容器/网络/存储）→ manifest → 官方图标架构图 + 动态 GUI（动作触发 + 架构图动画 + 事件流）+ **真实 ECS 资源**（后端 SSH 执行真实命令） | ✅ 可用 |
 
