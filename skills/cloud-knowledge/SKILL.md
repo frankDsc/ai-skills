@@ -1,11 +1,17 @@
 ---
 name: cloud-knowledge
-description: "Explain cloud concepts in plain Chinese, create helpful architecture or process visuals, and save or update the user's local cloud knowledge base. Use when the user invokes cloud-knowledge, says 使用云知识库助手, or asks to learn and record cloud knowledge. Covers governance, IAM, networking, DNS, IaC, reliability, security, and cloud costs; do not silently archive unrelated chats."
+description: "Explain and record Huawei Cloud knowledge in plain Chinese, with concise architecture or process visuals and official public product sources. Keep basic cloud/network concepts standards-based. Use when the user invokes cloud-knowledge, says 使用云知识库助手, or asks to learn and record cloud knowledge; do not silently archive unrelated chats."
 ---
 
 # 云知识库助手
 
-把一次云知识问答变成可持续维护的学习笔记：先回答问题，再把解释、场景、来源和可视化写入已配置的知识库。默认中文，沿用用户已选云厂商；没有厂商上下文时保持中立。
+把一次云知识问答变成可持续维护的学习笔记：先回答问题，再把解释、场景、来源和可视化写入已配置的知识库。默认中文、默认云厂商为华为云；仅在用户明确要求时讨论其他厂商的产品或架构。
+
+## 内容边界与组织
+
+- 基础云计算、网络和 DNS 通识可以引用 RFC 等通用标准；产品能力、服务映射、操作步骤、费用与架构方案以华为云公开产品文档、API 文档和最佳实践为依据。第三方工具在华为云场景中的使用先查华为云公开指南；其中引用的 Provider 参数文档可作为实现补充。不能拿其他云厂商的产品行为证明华为云能力。
+- 组织顺序为“基础通识 → 华为云产品与工具 → 华为云架构与治理 → 计费与经营”。一个概念保留一个主条目：定义、流程和主图只维护一份，其他笔记用短说明与链接引用。后续追问优先合并到原条目；只有独立学习目标才拆新主题。
+- 重复段落、同义标题、没有信息增量的配图和跨产品堆砌应精简。首页提供学习路线，正文围绕当前主题展开，扩展内容按需补充。不要为了“完整”预建空主题。
 
 ## 找到知识库
 
@@ -16,7 +22,7 @@ description: "Explain cloud concepts in plain Chinese, create helpful architectu
 ## 讲清楚，再归档
 
 1. 用一句话说明它是什么，再给贴切的类比和实际云场景。新缩写首次展开；明确它与邻近概念的区别。
-2. 对区域支持、产品能力、价格、配额、软件行为等可能变化的结论核对官方一手资料。标出核对日期、材料更新时间和站点；历史资料只能证明当时披露的内容。区分已确认事实、示例和架构建议。不要把“未找到披露”写成“不支持”。
+2. 对区域支持、产品能力、价格、配额、软件行为等可能变化的结论核对华为云公开一手资料。标出核对日期、材料更新时间和站点；历史资料只能证明当时披露的内容。区分已确认事实、示例和架构建议。不要把“未找到披露”写成“不支持”。
 3. 每篇新笔记至少包含一种有助理解的可视化。架构、关系、路径、生命周期优先用图；小概念可用 Mermaid；费用用计算示例和对比表。不要为了配图添加无关组件。架构图技能可用时复用它，使用准确的云产品图标和清晰边界。
 4. 图和源文件存到知识库的 `assets/<主题>/`，笔记使用相对路径。聊天临时图片要复制到这里；保留 SVG / Mermaid 等可修改源。检查图中流程、权限和地域含义；渲染并检查实际成图，不能只检查语法。
 5. 按 [笔记格式](references/note-format.md) 新增或更新 `topics/<稳定英文短名>.md`。保留用户笔记、已验证内容和有价值的旧来源；过时结论加日期说明。架构方案说明必要假设、关键取舍和验证方法；单一概念不必硬套完整架构检查表。

@@ -44,6 +44,8 @@ def metadata(path):
             raise ValueError(f'{path.name}: {key} must be a string array')
     for key in ('updated', 'verified'):
         datetime.strptime(meta[key], '%Y-%m-%d')
+    if 'order' in meta and (isinstance(meta['order'], bool) or not isinstance(meta['order'], int)):
+        raise ValueError(f'{path.name}: order must be an integer')
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', path.stem):
         raise ValueError(f'{path.name}: use a stable lowercase-hyphen filename')
     return meta, text
@@ -61,15 +63,15 @@ def replace_generated(path, text):
 
 def rebuild(root):
     root = root.resolve()
-    entries = notes(root)
+    entries = sorted(notes(root), key=lambda item: (item[1].get('order', 100), item[0].stem))
     groups = defaultdict(list)
     for entry in entries:
         groups[entry[1]['category']].append(entry)
-    preferred = {'治理与身份': 0, '网络与DNS': 1, '自动化与经营': 2}
-    groups = dict(sorted(groups.items(), key=lambda item: (preferred.get(item[0], 3), item[0])))
-    home = [GENERATED, '# 云架构知识库', '', '从一个问题开始，用图理解，再把知识串起来。', '',
+    groups = dict(sorted(groups.items()))
+    home = [GENERATED, '# 云架构知识库', '', '默认厂商：华为云。基础通识引用通用标准，产品与架构依据华为云公开文档。', '',
             '[使用说明](使用说明.md) · [打开知识地图](知识地图.canvas)', '',
-            f'已收录 **{len(entries)} 个主题**。来源核对日期与整理日期分别记录；历史材料不代表实时支持范围。', '']
+            f'已收录 **{len(entries)} 个主题**。每个概念只保留一个主条目，跨主题通过链接关联。', '',
+            '学习顺序：基础通识 → 华为云产品与工具 → 华为云架构与治理；计费与经营按需阅读。', '']
     for category, items in groups.items():
         home += [f'## {category}', '']
         for path, meta, _ in items:

@@ -31,6 +31,13 @@ class KnowledgeBaseTests(unittest.TestCase):
             self.assertEqual(kb.check(root), 1)
             canvas = json.loads((root / '知识地图.canvas').read_text())
             self.assertEqual(next(n['file'] for n in canvas['nodes'] if n['type'] == 'file'), '知识库/topics/test.md')
+            first_meta = dict(meta, title='Start here', order=1)
+            first_note = root / 'topics' / 'zzz-foundation.md'
+            first_note.write_text('---\n' + '\n'.join(f'{k}: {json.dumps(v)}' for k, v in first_meta.items()) + '\n---\n![Flow](../assets/test.svg)\n')
+            kb.rebuild(root)
+            home = (root / '首页.md').read_text()
+            self.assertLess(home.index('[Start here]'), home.index('[Test]'))
+            self.assertEqual(kb.check(root), 2)
             (root / 'assets' / 'test.svg').unlink()
             with self.assertRaisesRegex(ValueError, 'missing or out-of-library link'):
                 kb.check(root)

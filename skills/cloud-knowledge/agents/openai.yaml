@@ -1,4 +1,4 @@
 interface:
   display_name: "云知识库助手"
-  short_description: "用通俗语言解释云计算知识，配架构图与示例，并持续整理到个人知识库。"
-  default_prompt: "使用 $cloud-knowledge 讲解我的云计算问题，配上合适的架构图或流程图，并更新我的知识库。"
+  short_description: "以华为云公开文档解释产品与架构，配图归档，并合并重复内容形成有序知识库。"
+  default_prompt: "使用 $cloud-knowledge 讲解我的问题，产品与架构依据华为云公开文档，配图并精简更新到知识库。"
